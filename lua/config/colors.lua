@@ -92,6 +92,8 @@ local transparent_groups = {
 	"TabLineFill",
 	"WinSeparator",
 	"VertSplit",
+	"NormalFloat",
+	"FloatBorder",
 }
 
 local function apply_transparency()
