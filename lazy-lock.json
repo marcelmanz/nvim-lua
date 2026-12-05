@@ -29,7 +29,7 @@
   "nvim-ts-autotag": { "branch": "main", "commit": "d7220b55e16ed3c04e88086256def5d282429493" },
   "oil.nvim": { "branch": "master", "commit": "d3733d933833a0e59b813ecec99341527adf0c28" },
   "omnidiff.nvim": { "branch": "main", "commit": "ea7322a417b4dea2e491b0c2672c6ec0a7508f5a" },
-  "prq": { "branch": "main", "commit": "b081decbad745f181c821ecf8fb53de857596df5" },
+  "prq": { "branch": "main", "commit": "04af19defe2f0916dd996d76727bc2746fa959e9" },
   "targets.vim": { "branch": "master", "commit": "6325416da8f89992b005db3e4517aaef0242602e" },
   "vim-sleuth": { "branch": "master", "commit": "be69bff86754b1aa5adcbb527d7fcd1635a84080" },
   "yanky.nvim": { "branch": "main", "commit": "edcbe0f6d693b9e7860626094f886a2d79cfe63b" }
