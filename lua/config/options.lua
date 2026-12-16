@@ -79,8 +79,8 @@ require("vim._core.ui2").enable()
 
 vim.opt.termguicolors = true
 local _f = io.open(vim.fn.expand "$HOME/.cache/.theme_mode", "r")
-vim.o.background = _f and (_f:read "*l" or "light") or "light"
 if _f then
+	vim.o.background = _f:read "*l" or "light"
 	_f:close()
 end
 
