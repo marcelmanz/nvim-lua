@@ -99,9 +99,15 @@ return {
 				"buffer",
 				"path",
 				"tmux",
+				"omni",
 				-- "ripgrep",
 			},
 			providers = {
+				omni = {
+					enabled = function()
+						return vim.bo.omnifunc == "v:lua.prq_reviewers_omnifunc"
+					end,
+				},
 				lsp = {
 					score_offset = 10,
 				},
