@@ -25,7 +25,7 @@ return {
 		},
 		picker = {
 			path_format = ":~",
-			border = "single",
+			window = { border = "single" },
 		},
 		persist = {
 			path = vim.fn.stdpath "data" .. "/dart",
