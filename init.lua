@@ -22,6 +22,7 @@ require "features.vale-accept"
 require "features.diff"
 require "features.paste"
 require "features.claude"
+require "features.keyboard-layout"
 
 -- code runners
 require "features.runners.bash"
