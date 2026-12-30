@@ -1,12 +1,3 @@
-local on_attach = require("lsp.on-attach").on_attach
-
-vim.api.nvim_create_autocmd("LspAttach", {
-	callback = function(args)
-		local client = vim.lsp.get_client_by_id(args.data.client_id)
-		on_attach(client, args.buf)
-	end,
-})
-
 local lsp_servers = {
 	"astro",
 	"bash",
@@ -31,9 +22,21 @@ local lsp_servers = {
 	-- "vale",
 }
 
-for _, lsp_name in ipairs(lsp_servers) do
-	vim.lsp.enable(lsp_name)
-end
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
+	once = true,
+	callback = function()
+		local on_attach = require("lsp.on-attach").on_attach
+
+		vim.api.nvim_create_autocmd("LspAttach", {
+			callback = function(args)
+				local client = vim.lsp.get_client_by_id(args.data.client_id)
+				on_attach(client, args.buf)
+			end,
+		})
+
+		vim.lsp.enable(lsp_servers)
+	end,
+})
 
 vim.api.nvim_create_autocmd("VimLeavePre", {
 	callback = function()

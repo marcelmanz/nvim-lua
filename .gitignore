@@ -11,3 +11,4 @@ init-home-manager.vim
 .repro
 fall/
 .direnv/
+.bench/

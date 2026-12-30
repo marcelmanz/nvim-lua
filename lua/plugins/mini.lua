@@ -107,22 +107,28 @@ local function setup_mini_starter(setup_starter)
 		return #plugins_count
 	end
 
-	local function is_git_ignored(file)
-		local result = vim.fn.system(
-			"git status --ignored --porcelain "
-				.. vim.fn.shellescape(file)
-				.. " 2>/dev/null"
-		)
-
-		if result:match "^!!" then
-			return true
+	local function find_git_ignored(files)
+		local git = vim.fn.exepath "git"
+		local git_root = vim.fs.root(vim.fn.getcwd(), ".git")
+		if git == "" or not git_root then
+			return {}
+		end
+		local files_in_repo = vim.tbl_filter(function(file)
+			return vim.startswith(file, git_root .. "/")
+		end, files)
+		if #files_in_repo == 0 then
+			return {}
 		end
 
-		if file:match "/%.git/" or file:match "^%.git/" then
-			return true
+		local result = vim.system(
+			vim.list_extend({ git, "check-ignore", "--" }, files_in_repo),
+			{ cwd = git_root, text = true }
+		):wait()
+		local ignored = {}
+		for file in (result.stdout or ""):gmatch "[^\n]+" do
+			ignored[file] = true
 		end
-
-		return false
+		return ignored
 	end
 
 	local function custom_recent_files(n, current_dir, prefix_chars)
@@ -138,20 +144,28 @@ local function setup_mini_starter(setup_starter)
 				cwd = cwd .. sep
 			end
 
+			local candidates = {}
 			for _, file in ipairs(recent_files) do
-				if count >= n then
-					break
-				end
-
 				local in_cwd = vim.startswith(file, cwd)
 				local should_include = current_dir and in_cwd
 					or not current_dir and not in_cwd
 
 				if
 					should_include
+					and not file:match "/%.git/"
 					and vim.fn.filereadable(file) == 1
-					and not is_git_ignored(file)
 				then
+					table.insert(candidates, file)
+				end
+			end
+
+			local ignored = find_git_ignored(candidates)
+			for _, file in ipairs(candidates) do
+				if count >= n then
+					break
+				end
+
+				if not ignored[file] then
 					count = count + 1
 					local prefix = prefix_chars and prefix_chars[count] or ""
 					table.insert(items, {
@@ -396,37 +410,43 @@ return {
 		setup_mini_snippets(require("mini.snippets").setup)
 		setup_mini_starter(require("mini.starter").setup)
 		setup_mini_statusline(require("mini.statusline").setup)
-		setup_mini_clue(require "mini.clue")
+		vim.api.nvim_create_autocmd("User", {
+			pattern = "VeryLazy",
+			once = true,
+			callback = function()
+				setup_mini_clue(require "mini.clue")
 
-		-- mini.pick: picker, also powers vim.ui.select
-		require("mini.pick").setup {
-			window = {
-				---@type vim.api.keyset.win_config
-				config = {
-					-- height = 10,
-					-- width = 30,
-				},
-			},
-		}
-		vim.ui.select = MiniPick.ui_select
+				-- mini.pick: picker, also powers vim.ui.select
+				require("mini.pick").setup {
+					window = {
+						---@type vim.api.keyset.win_config
+						config = {
+							-- height = 10,
+							-- width = 30,
+						},
+					},
+				}
+				vim.ui.select = MiniPick.ui_select
 
-		-- mini.operators: cr replace (criw, crr, cr$). gr* kept for native LSP.
-		require("mini.operators").setup {
-			replace = { prefix = "cr" },
-		}
+				-- mini.operators: cr replace (criw, crr, cr$). gr* kept for native LSP.
+				require("mini.operators").setup {
+					replace = { prefix = "cr" },
+				}
 
-		-- mini.surround replaces nvim-surround (sa/sd/sr instead of ys/ds/cs)
-		require("mini.surround").setup {
-			mappings = {
-				add = "sa", -- Add surrounding in Normal and Visual modes
-				delete = "sd", -- Delete surrounding
-				find = "sf", -- Find surrounding (to the right)
-				find_left = "sF", -- Find surrounding (to the left)
-				highlight = "sh", -- Highlight surrounding
-				replace = "sr", -- Replace surrounding
-				update_n_lines = "sn", -- Update `n_lines`
-			},
-		}
+				-- mini.surround replaces nvim-surround (sa/sd/sr instead of ys/ds/cs)
+				require("mini.surround").setup {
+					mappings = {
+						add = "sa", -- Add surrounding in Normal and Visual modes
+						delete = "sd", -- Delete surrounding
+						find = "sf", -- Find surrounding (to the right)
+						find_left = "sF", -- Find surrounding (to the left)
+						highlight = "sh", -- Highlight surrounding
+						replace = "sr", -- Replace surrounding
+						update_n_lines = "sn", -- Update `n_lines`
+					},
+				}
+			end,
+		})
 	end,
 	keys = {
 		{ "<Leader>al", ":lua MiniStarter.open()<cr>", desc = "Starter menu" },

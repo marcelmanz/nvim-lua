@@ -3,7 +3,7 @@ MD_FILES  := $(shell find . -name "*.md" -not -path "*/data/*" -not -path "*/.gi
 
 export VIMRUNTIME ?= $(shell nvim --clean --headless -c 'echo $$VIMRUNTIME' -c q 2>&1)
 
-.PHONY: format format-lua format-md lint lint-lua check
+.PHONY: format format-lua format-md lint lint-lua check bench bench-profile
 
 format: format-lua format-md
 
@@ -20,3 +20,11 @@ lint-lua:
 	emmylua_check .
 
 check: format lint
+
+BENCH_RUNS ?= 10
+
+bench:
+	nvim -l scripts/bench/run.lua $(BENCH_RUNS)
+
+bench-profile:
+	nvim -l scripts/bench/run.lua profile $(FILE)

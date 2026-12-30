@@ -20,7 +20,9 @@ end
 vim.keymap.set(
 	"n",
 	"<leader>rn",
-	remind("<leader>rn", "grn", vim.lsp.buf.rename),
+	remind("<leader>rn", "grn", function()
+		vim.lsp.buf.rename()
+	end),
 	{ desc = "DEPRECATED: use grn" }
 )
 

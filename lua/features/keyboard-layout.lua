@@ -12,16 +12,18 @@ then
 	return
 end
 
+-- An absolute path skips the PATH lookup, which blocks for long (direnv) PATHs.
+local hyprctl = vim.fn.exepath "hyprctl"
 local US_LAYOUT = 0
 local insert_layout = US_LAYOUT
 local inserting = false
 
 local function set_layout(index)
-	vim.system { "hyprctl", "switchxkblayout", "all", tostring(index) }
+	vim.system { hyprctl, "switchxkblayout", "all", tostring(index) }
 end
 
 local function leave_insert_layout()
-	vim.system({ "hyprctl", "devices", "-j" }, { text = true }, function(result)
+	vim.system({ hyprctl, "devices", "-j" }, { text = true }, function(result)
 		if result.code ~= 0 or inserting then
 			return
 		end

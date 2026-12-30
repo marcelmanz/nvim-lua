@@ -1,1 +1,1 @@
-return { "plan9-for-vimspace/acme-colors" }
+return { "plan9-for-vimspace/acme-colors", lazy = true }

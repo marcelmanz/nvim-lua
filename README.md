@@ -25,15 +25,30 @@ Open Neovim with this config:
 NVIM_APPNAME=tm-nvim-lua/ nvim
 ```
 
-## Startup time
+## Benchmarks
 
 ```bash
-Startuptime: 39.1ms
-
-LazyStart 8.16ms
-LazyDone  19.04ms (+10.88ms)
-UIEnter   39.1ms (+20.05ms)
+make bench                     # startup and editing benchmarks, 10 runs each
+make bench BENCH_RUNS=30       # more runs for steadier medians
+make bench-profile             # slowest startup steps for an empty start
+make bench-profile FILE=x.md   # same, opening a file
 ```
+
+`make bench` starts headless Neovim with this config for each scenario (empty,
+Lua file, Markdown file, large file). It reports medians for:
+
+- `ready`: time until the editor is idle after startup.
+- `started`: Neovim's own `--startuptime` total.
+- `spawns` and `spawn blocking`: processes started and time the UI was blocked
+  starting them.
+- `plugins loaded`, `first insert` and `typing`.
+
+Each run appends to `.bench/history.tsv` and prints the change since the last
+run. Runs use a copy of your ShaDa and leave no session behind.
+
+Spawning a process walks `$PATH` until it finds the binary. Inside a direnv
+shell with a large Nix devshell, that walk can take more than 200 ms per spawn,
+so compare runs from the same environment.
 
 ## File Tree
 
@@ -108,6 +123,7 @@ nvim/
 │  └─ markdown_inline/
 │
 └─ scripts/
+   ├─ bench/                       # make bench / make bench-profile
    └─ install-neovim-latest.sh
 ```
 

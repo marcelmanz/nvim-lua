@@ -96,7 +96,9 @@ local function RunFileTests()
 				.. vim.fn.shellescape "ENV/test.env"
 				.. " test-runner python -m pytest -c ./pytest.ini"
 		else
-			docker_cmd = "cd " .. root_esc .. " && direnv exec . python -m pytest"
+			docker_cmd = "cd "
+				.. root_esc
+				.. " && direnv exec . python -m pytest"
 			if project_root:match "/vja$" and not vim.env.VJA_CONFIGDIR then
 				docker_cmd = docker_cmd .. " --noconftest"
 			end

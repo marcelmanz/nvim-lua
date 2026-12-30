@@ -56,27 +56,32 @@ au("TextYankPost", {
 	group = yank_group,
 })
 
-vim.filetype.add {
-	extension = {
-		typ = "typ",
-		mdx = "mdx",
-	},
-	filename = {
-		[".myclirc"] = "toml",
-	},
-	pattern = {
-		["%.sh"] = "sh",
-		["%.zsh"] = "sh",
-		["%.bash"] = "sh",
-		[".+bashrc"] = "sh",
-		[".+zshrc"] = "sh",
-		[".+_aliases"] = "sh",
-		["%.env"] = "sh",
-		["%.envrc"] = "sh",
-		["%.env%..+"] = "sh",
-		["sketchybarrc"] = "sh",
-	},
-}
+au({ "BufReadPre", "BufNewFile", "StdinReadPre" }, {
+	once = true,
+	callback = function()
+		vim.filetype.add {
+			extension = {
+				typ = "typ",
+				mdx = "mdx",
+			},
+			filename = {
+				[".myclirc"] = "toml",
+			},
+			pattern = {
+				["%.sh"] = "sh",
+				["%.zsh"] = "sh",
+				["%.bash"] = "sh",
+				[".+bashrc"] = "sh",
+				[".+zshrc"] = "sh",
+				[".+_aliases"] = "sh",
+				["%.env"] = "sh",
+				["%.envrc"] = "sh",
+				["%.env%..+"] = "sh",
+				["sketchybarrc"] = "sh",
+			},
+		}
+	end,
+})
 
 -- Use BufReadPost so editorconfig has already set textwidth (via max_line_length)
 -- before the insert-mode colorcolumn reads it. Falls back to 80 if nothing sets textwidth.
