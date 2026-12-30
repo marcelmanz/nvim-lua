@@ -48,7 +48,7 @@ run. Runs use a copy of your ShaDa and leave no session behind.
 
 Spawning a bare command makes libuv try every `$PATH` entry in turn, which
 takes hundreds of ms under a large Nix devshell. `lua/config/spawn.lua`
-resolves commands to absolute paths first. 
+resolves commands to absolute paths first.
 
 ## File Tree
 
