@@ -46,9 +46,9 @@ Lua file, Markdown file, large file). It reports medians for:
 Each run appends to `.bench/history.tsv` and prints the change since the last
 run. Runs use a copy of your ShaDa and leave no session behind.
 
-Spawning a process walks `$PATH` until it finds the binary. Inside a direnv
-shell with a large Nix devshell, that walk can take more than 200 ms per spawn,
-so compare runs from the same environment.
+Spawning a bare command makes libuv try every `$PATH` entry in turn, which
+takes hundreds of ms under a large Nix devshell. `lua/config/spawn.lua`
+resolves commands to absolute paths first. 
 
 ## File Tree
 

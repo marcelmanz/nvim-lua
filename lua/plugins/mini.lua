@@ -108,9 +108,8 @@ local function setup_mini_starter(setup_starter)
 	end
 
 	local function find_git_ignored(files)
-		local git = vim.fn.exepath "git"
 		local git_root = vim.fs.root(vim.fn.getcwd(), ".git")
-		if git == "" or not git_root then
+		if not git_root then
 			return {}
 		end
 		local files_in_repo = vim.tbl_filter(function(file)
@@ -121,7 +120,7 @@ local function setup_mini_starter(setup_starter)
 		end
 
 		local result = vim.system(
-			vim.list_extend({ git, "check-ignore", "--" }, files_in_repo),
+			vim.list_extend({ "git", "check-ignore", "--" }, files_in_repo),
 			{ cwd = git_root, text = true }
 		):wait()
 		local ignored = {}

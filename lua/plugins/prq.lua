@@ -1,7 +1,7 @@
 return {
 	url = "https://git.marcel.cool/prq.git",
 	name = "prq",
-	lazy = false,
+	event = { "BufReadPre", "BufNewFile" },
 	opts = {},
 	config = function(plugin, opts)
 		vim.opt.rtp:append(plugin.dir .. "/contrib/nvim")

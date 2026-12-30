@@ -1,4 +1,5 @@
 -- require "profiler"
+require "config.spawn"
 require "config.options"
 require "config.diagnostics"
 
